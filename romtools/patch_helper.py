@@ -6,6 +6,8 @@ from rich.console import Console
 from romtools.security import resolve_safe_path
 from romtools.storage import ensure_workspace
 
+console = Console()
+
 def _detect_boot_format(header: bytes) -> str:
     if header.startswith(b"ANDROID!"):
         version = header[8:12]
