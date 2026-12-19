@@ -3,6 +3,8 @@ from rich.console import Console
 from rich.table import Table
 from romtools.storage import ensure_workspace
 
+console = Console()
+
 DEVICE_NOTES = {
     "cubs": "Pixel / AOSP target; confirm active slot and vbmeta flags before flashing",
     "marble": "Xiaomi Poco F5; check MIUI/HyperOS fastbootd slot state",
