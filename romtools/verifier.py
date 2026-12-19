@@ -1,6 +1,8 @@
 import hashlib
 from pathlib import Path
 from rich.console import Console
+from romtools.security import resolve_safe_path
+from romtools.storage import write_json_report
 
 console = Console()
 
@@ -15,20 +17,33 @@ def calc_hash(path: Path, algo: str) -> str:
     return h.hexdigest()
 
 def run_verifier() -> None:
-    path_str = input("File path to hash: ").strip().strip('"')
-    path = Path(path_str)
-    if not path.exists():
-        console.print(f"[red]File not found: {path}[/red]")
+    path_str = input("File path to hash: ")
+    ok, res = resolve_safe_path(path_str, must_exist=True)
+    if not ok:
+        console.print(f"[red]{res}[/red]")
         return
-    algo = input("Algorithm (sha256/md5): ").strip().lower() or "sha256"
-    if algo not in {"sha256", "md5", "sha1"}:
+    path = res
+    assert isinstance(path, Path)
+    algo = input("Algorithm (sha256/sha1/md5): ").strip().lower() or "sha256"
+    if algo not in {"sha256", "sha1", "md5"}:
         console.print("[red]Unsupported algorithm[/red]")
         return
     digest = calc_hash(path, algo)
     console.print(f"{algo.upper()}: {digest}")
     expected = input("Expected hash (optional, press enter to skip): ").strip().lower()
+    matched = None
     if expected:
-        if digest == expected:
-            console.print("[green]MATCH[/green]")
-        else:
-            console.print("[red]MISMATCH[/red]")
+        matched = digest == expected
+        console.print("[green]MATCH[/green]" if matched else "[red]MISMATCH[/red]")
+    report = write_json_report(
+        "hash_verify",
+        {
+            "file": str(path),
+            "size": path.stat().st_size,
+            "algo": algo,
+            "digest": digest,
+            "expected": expected or None,
+            "matched": matched,
+        },
+    )
+    console.print(f"[dim]Report: {report}[/dim]")
