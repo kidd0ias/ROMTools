@@ -1,14 +1,12 @@
 from rich.console import Console
 from rich.panel import Panel
 from rich.table import Table
-import typer
 from romtools.archive_bridge import run_archive_bridge
 from romtools.fetcher import run_fetcher
 from romtools.flash_plan import run_flash_plan
 from romtools.patch_helper import run_patch_helper
 from romtools.verifier import run_verifier
 
-app = typer.Typer()
 console = Console()
 
 def run_menu() -> None:
@@ -38,10 +36,3 @@ def run_menu() -> None:
             break
         else:
             console.print("[yellow]Invalid choice[/yellow]")
-
-@app.command()
-def start() -> None:
-    run_menu()
-
-if __name__ == "__main__":
-    app()
