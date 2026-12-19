@@ -15,13 +15,11 @@ A lightweight terminal toolbox for inspecting, verifying, and organizing Android
 ## Quick Start (Desktop: Windows / macOS / Linux)
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/ROMTools.git
+git clone https://github.com/kidd0ias/ROMTools.git
 cd ROMTools
 pip install -r requirements.txt
 python romtools.py
 ```
-
-*(Replace `YOUR_USERNAME` with your GitHub username.)*
 
 ---
 
@@ -43,7 +41,7 @@ Your phone's internal storage will appear at `~/storage/shared/` (for example, `
 
 ### 3. Clone & run
 ```bash
-git clone https://github.com/YOUR_USERNAME/ROMTools.git
+git clone https://github.com/kidd0ias/ROMTools.git
 cd ROMTools
 pip install -r requirements.txt
 python romtools.py
